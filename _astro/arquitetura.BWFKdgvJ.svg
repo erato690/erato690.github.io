@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" role="img" aria-label="Anatomia do agente investigador, em sete etapas numeradas: a pergunta do engenheiro passa pela moderação e depois pela barreira de escopo e NLU; saudação ou assunto fora do escopo recebe resposta fixa; o resto vai para a cognição (LLM com system message); as ferramentas de leitura consultam o sistema em produção; memórias de curto e longo prazo apoiam o LLM e gravam só o que o humano confirmou; a resposta volta ao engenheiro, que faz a próxima pergunta.">
+  <title>Anatomia do agente investigador</title>
+  <style>
+    .t-title { font-family: "Archivo Variable", "Archivo", Helvetica, Arial, sans-serif; font-weight: 700; font-size: 15px; fill: var(--color-text); }
+    .t-sub { font-family: "Archivo Variable", "Archivo", Helvetica, Arial, sans-serif; font-size: 11.5px; fill: var(--color-text-muted); }
+    .t-lab, .t-grp { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 11px; fill: var(--color-text-muted); }
+    .box-mem { stroke: var(--role-memoria); fill: var(--role-memoria-fill); stroke-width: var(--role-memoria-width); stroke-dasharray: var(--role-memoria-dash); }
+    .box-dec { stroke: var(--role-llm); fill: var(--role-llm-fill); stroke-width: var(--role-llm-width); stroke-dasharray: var(--role-llm-dash); }
+    .box-env { stroke: var(--role-ferramenta); fill: var(--role-ferramenta-fill); stroke-width: var(--role-ferramenta-width); stroke-dasharray: var(--role-ferramenta-dash); }
+    .box-act { stroke: var(--role-saida); fill: var(--role-saida-fill); stroke-width: var(--role-saida-width); stroke-dasharray: var(--role-saida-dash); }
+    .box-aud { stroke: var(--role-llm); fill: var(--role-llm-fill); stroke-width: var(--role-llm-width); stroke-dasharray: 4 3; }
+    .box-ag { fill: none; stroke: var(--color-text-muted); stroke-width: 1.5; stroke-dasharray: 6 5; }
+    .ln { fill: none; stroke: var(--color-text); stroke-width: 1.5; }
+    .ln-m { fill: none; stroke: var(--color-text-muted); stroke-width: 1.5; }
+    .badge { fill: var(--color-text); }
+    .badge-t { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 12px; font-weight: 500; fill: var(--color-bg); }
+  </style>
+          <defs>
+            <marker id="ar3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--color-text)"/></marker>
+            <marker id="ar-m3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--color-text-muted)"/></marker>
+          </defs>
+          <rect class="box-env" x="20" y="30" width="200" height="56" rx="6"/>
+          <text class="t-title" x="120" y="54" text-anchor="middle">Pergunta</text>
+          <text class="t-sub" x="120" y="73" text-anchor="middle">"foi o deploy?" · "e o banco?"</text>
+          <path class="ln" d="M120 86 V98" marker-end="url(#ar3)"/>
+          <rect class="box-dec" x="20" y="100" width="200" height="36" rx="6"/>
+          <text class="t-title" x="128" y="123" text-anchor="middle">Moderação</text>
+          <path class="ln" d="M120 136 V144" marker-end="url(#ar3)"/>
+          <rect class="box-dec" x="20" y="146" width="200" height="50" rx="6"/>
+          <text class="t-title" x="128" y="167" text-anchor="middle">Barreira + NLU</text>
+          <text class="t-sub" x="128" y="185" text-anchor="middle">intenção e entidades</text>
+          <text class="t-lab" x="120" y="212" text-anchor="middle">sinalizada ou fora do escopo:</text>
+          <text class="t-lab" x="120" y="228" text-anchor="middle">resposta fixa, sem o agente</text>
+          <path class="ln" d="M220 171 H358" marker-end="url(#ar3)"/>
+          <path class="ln" d="M870 400 V546 H10 V58 H18" marker-end="url(#ar3)"/>
+          <text class="t-lab" x="600" y="542">próxima pergunta ou "confirmo a causa"</text>
+          <rect class="box-env" x="20" y="250" width="200" height="150" rx="6"/>
+          <text class="t-title" x="120" y="278" text-anchor="middle">Sistema em produção</text>
+          <text class="t-sub" x="120" y="302" text-anchor="middle">logs</text>
+          <text class="t-sub" x="120" y="320" text-anchor="middle">métricas</text>
+          <text class="t-sub" x="120" y="338" text-anchor="middle">deploys recentes</text>
+          <text class="t-sub" x="120" y="356" text-anchor="middle">runbooks e docs</text>
+          <text class="t-sub" x="120" y="380" text-anchor="middle">(ambiente do agente)</text>
+          <rect class="box-ag" x="250" y="30" width="520" height="500" rx="10"/>
+          <text class="t-grp" x="268" y="52">Agente</text>
+          <rect class="box-dec" x="360" y="70" width="300" height="44" rx="5"/>
+          <text class="t-title" x="510" y="97" text-anchor="middle">System message (PTCF)</text>
+          <path class="ln" d="M510 114 V138" marker-end="url(#ar3)"/>
+          <rect class="box-dec" x="360" y="140" width="300" height="100" rx="5" style="stroke-width:2.5"/>
+          <text class="t-title" x="510" y="172" text-anchor="middle">Cognição: LLM</text>
+          <text class="t-sub" x="510" y="194" text-anchor="middle">decompõe a pergunta, chama ferramentas</text>
+          <text class="t-sub" x="510" y="211" text-anchor="middle">responde só com evidência citada</text>
+          <rect class="box-mem" x="360" y="290" width="300" height="70" rx="5"/>
+          <text class="t-title" x="510" y="318" text-anchor="middle">Ferramentas (sensores)</text>
+          <text class="t-sub" x="510" y="338" text-anchor="middle">só leitura: logs · métricas · deploys · runbooks</text>
+          <path class="ln" d="M510 242 V288" marker-start="url(#ar3)" marker-end="url(#ar3)"/>
+          <text class="t-lab" x="522" y="268">chama e recebe</text>
+          <path class="ln" d="M360 315 H222" marker-end="url(#ar3)"/>
+          <text class="t-lab" x="290" y="307" text-anchor="middle">consulta</text>
+          <path class="ln" d="M222 345 H358" marker-end="url(#ar3)"/>
+          <text class="t-lab" x="290" y="361" text-anchor="middle">evidência</text>
+          <rect class="box-mem" x="270" y="410" width="150" height="90" rx="5"/>
+          <text class="t-title" x="345" y="436" text-anchor="middle">Trabalho</text>
+          <text class="t-sub" x="345" y="458" text-anchor="middle">conversa do incidente</text>
+          <text class="t-sub" x="345" y="475" text-anchor="middle">e saída das ferramentas</text>
+          <text class="t-grp" x="270" y="518">Curto prazo</text>
+          <rect class="box-mem" x="435" y="410" width="105" height="90" rx="5"/>
+          <text class="t-title" x="487" y="436" text-anchor="middle">Episódica</text>
+          <text class="t-sub" x="487" y="458" text-anchor="middle">incidentes</text>
+          <text class="t-sub" x="487" y="475" text-anchor="middle">passados</text>
+          <rect class="box-mem" x="548" y="410" width="105" height="90" rx="5"/>
+          <text class="t-title" x="600" y="436" text-anchor="middle">Semântica</text>
+          <text class="t-sub" x="600" y="458" text-anchor="middle">arquitetura</text>
+          <text class="t-sub" x="600" y="475" text-anchor="middle">e runbooks</text>
+          <rect class="box-mem" x="661" y="410" width="99" height="90" rx="5"/>
+          <text class="t-title" x="710" y="436" text-anchor="middle">Procedural</text>
+          <text class="t-sub" x="710" y="458" text-anchor="middle">regras de</text>
+          <text class="t-sub" x="710" y="475" text-anchor="middle">investigação</text>
+          <text class="t-grp" x="435" y="518">Longo prazo</text>
+          <path class="ln-m" d="M360 225 H285 V408" marker-start="url(#ar-m3)" marker-end="url(#ar-m3)"/>
+          <path class="ln-m" d="M660 225 H745 V385" marker-start="url(#ar-m3)"/>
+          <path class="ln-m" d="M487 385 H745"/>
+          <text class="t-lab" x="492" y="378">lê · grava só o que o humano confirmou</text>
+          <path class="ln-m" d="M487 385 V408 M600 385 V408 M710 385 V408" marker-end="url(#ar-m3)"/>
+          <rect class="box-act" x="800" y="110" width="140" height="120" rx="6"/>
+          <text class="t-title" x="870" y="140" text-anchor="middle">Atuador</text>
+          <text class="t-sub" x="870" y="164" text-anchor="middle">post-mortem .md</text>
+          <text class="t-sub" x="870" y="181" text-anchor="middle">só no final,</text>
+          <text class="t-sub" x="870" y="204" text-anchor="middle">quando pedido</text>
+          <path class="ln" d="M660 165 H674" marker-end="url(#ar3)"/>
+          <rect class="box-aud" x="676" y="140" width="88" height="50" rx="5"/>
+          <text class="t-title" x="730" y="162" text-anchor="middle">Auditor</text>
+          <text class="t-sub" x="730" y="180" text-anchor="middle">fase 5</text>
+          <path class="ln" d="M764 165 H798" marker-end="url(#ar3)"/>
+          <rect class="box-env" x="800" y="300" width="140" height="100" rx="6"/>
+          <text class="t-title" x="870" y="334" text-anchor="middle">Engenheiro</text>
+          <text class="t-title" x="870" y="352" text-anchor="middle">de plantão</text>
+          <text class="t-sub" x="870" y="376" text-anchor="middle">pergunta, valida e decide</text>
+          <path class="ln" d="M870 230 V298" marker-end="url(#ar3)"/>
+          <circle class="badge" cx="34" cy="118" r="10"/><text class="badge-t" x="34" y="122" text-anchor="middle">1</text>
+          <circle class="badge" cx="34" cy="171" r="10"/><text class="badge-t" x="34" y="175" text-anchor="middle">2</text>
+          <circle class="badge" cx="376" cy="156" r="10"/><text class="badge-t" x="376" y="160" text-anchor="middle">3</text>
+          <circle class="badge" cx="376" cy="306" r="10"/><text class="badge-t" x="376" y="310" text-anchor="middle">4</text>
+          <circle class="badge" cx="286" cy="426" r="10"/><text class="badge-t" x="286" y="430" text-anchor="middle">5</text>
+          <circle class="badge" cx="690" cy="152" r="10"/><text class="badge-t" x="690" y="156" text-anchor="middle">6</text>
+</svg>

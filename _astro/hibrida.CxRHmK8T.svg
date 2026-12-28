@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 640" role="img" aria-label="Diagrama das TouringMachines de Ferguson: a entrada sensorial passa pelo subsistema de percepção e por regras censor, que filtram o que cada camada percebe. Três camadas rodam em paralelo e trocam mensagens: reativa, de planejamento e de modelagem. Os comandos de cada camada passam por regras suppressor, que filtram as ações, e chegam ao subsistema de ação e à saída. Uma estrutura de controle com regras ativadas pelo contexto, mensagens entre camadas e relógio media tudo.">
+  <title>TouringMachines: camadas e controle</title>
+  <style>
+    .t-title { font-family: "Archivo Variable", "Archivo", Helvetica, Arial, sans-serif; font-weight: 700; font-size: 16px; fill: var(--color-text); }
+    .t-sub { font-family: "Archivo Variable", "Archivo", Helvetica, Arial, sans-serif; font-size: 13px; fill: var(--color-text-muted); }
+    .t-lab { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 12px; fill: var(--color-text-muted); }
+    .t-grp { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 12px; fill: var(--color-text-muted); }
+    .t-mono { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 12.5px; fill: var(--color-text); }
+    .box-mem { fill: var(--color-bg); stroke: var(--color-text); stroke-width: 1.5; }
+    .box-act { fill: var(--color-bg); stroke: var(--color-text); stroke-width: 1.5; }
+    .box-dec { fill: var(--color-bg); stroke: var(--color-text); stroke-width: 1.5; }
+    .box-env { fill: var(--color-bg); stroke: var(--color-text-muted); stroke-width: 1.5; }
+    .box-ag { fill: none; stroke: var(--color-text-muted); stroke-width: 1.5; stroke-dasharray: 6 5; }
+    .box-off { fill: var(--color-bg); stroke: var(--color-text-muted); stroke-width: 1.5; stroke-dasharray: 4 4; }
+    .ln { fill: none; stroke: var(--color-text); stroke-width: 1.5; }
+    .ln-d { fill: none; stroke: var(--color-text-muted); stroke-width: 1.5; stroke-dasharray: 5 4; }
+    .ln-m { fill: none; stroke: var(--color-text-muted); stroke-width: 1.5; }
+    .ln-i { fill: none; stroke: var(--color-text-muted); stroke-width: 1.5; }
+    .ln-g { fill: none; stroke: var(--color-text-muted); stroke-width: 1.5; stroke-dasharray: 5 4; }
+
+    .bg { fill: var(--color-bg); }
+    .box-mem { stroke: var(--role-memoria); fill: var(--role-memoria-fill); stroke-width: var(--role-memoria-width); stroke-dasharray: var(--role-memoria-dash); }
+    .box-mem-in { fill: none; stroke: var(--role-memoria); stroke-width: var(--role-memoria-width); opacity: var(--role-memoria-inner); }
+    .box-dec { stroke: var(--role-llm); fill: var(--role-llm-fill); stroke-width: var(--role-llm-width); stroke-dasharray: var(--role-llm-dash); }
+    .box-env { stroke: var(--role-ferramenta); fill: var(--role-ferramenta-fill); stroke-width: var(--role-ferramenta-width); stroke-dasharray: var(--role-ferramenta-dash); }
+    .box-act { stroke: var(--role-saida); fill: var(--role-saida-fill); stroke-width: var(--role-saida-width); stroke-dasharray: var(--role-saida-dash); }
+    .r-llm { fill: var(--role-llm-title); }
+    .r-memoria { fill: var(--role-memoria-title); }
+    .r-ferramenta { fill: var(--role-ferramenta-title); }
+    .r-saida { fill: var(--role-saida-title); }
+    .on-saida { fill: var(--role-saida-on-fill); }
+    .t-new.r-saida { font-weight: 600; }
+</style>
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--color-text)"/></marker>
+    <marker id="ar-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--color-text-muted)"/></marker>
+    <marker id="ar-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--color-step-active)"/></marker>
+    <marker id="ar-i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--color-text-muted)"/></marker>
+    <marker id="ar-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--color-text-muted)"/></marker>
+  </defs>
+  <rect class="bg" width="800" height="640"/>
+  <rect data-step="1" class="box-env" x="40" y="20" width="520" height="44"/>
+  <text class="t-title" x="300.0" y="47.0" text-anchor="middle">Entrada sensorial</text>
+  <rect data-step="1" class="box-mem" x="40" y="95" width="520" height="56"/>
+  <rect class="box-mem-in" x="44" y="99" width="512" height="48"/>
+  <text class="t-title" x="300.0" y="118" text-anchor="middle">Subsistema de percepção</text>
+  <text class="t-sub" x="300.0" y="138" text-anchor="middle">símbolos dos sensores no Perception Buffer</text>
+  <rect data-step="1" class="box-dec" x="40" y="180" width="520" height="44"/>
+  <text class="t-title" x="300.0" y="207.0" text-anchor="middle">Regras censor: filtram o que cada camada percebe</text>
+  <path data-step="1" class="ln" d="M300 64 V93" marker-end="url(#ar)"/>
+  <path data-step="1" class="ln" d="M300 151 V178" marker-end="url(#ar)"/>
+  <rect data-step="2" class="box-dec" x="40" y="265" width="150" height="100"/>
+  <text class="t-title" x="115.0" y="288" text-anchor="middle">Reativa (R)</text>
+  <text class="t-sub" x="115.0" y="308" text-anchor="middle">respostas rápidas</text>
+  <text class="t-sub" x="115.0" y="325" text-anchor="middle">a eventos imediatos</text>
+  <path data-step="2" class="ln" d="M115 224 V263" marker-end="url(#ar)"/>
+  <path data-step="3" class="ln" d="M115 365 V403" marker-end="url(#ar)"/>
+  <rect data-step="2" class="box-dec" x="225" y="265" width="150" height="100"/>
+  <text class="t-title" x="300.0" y="288" text-anchor="middle">Planejamento (P)</text>
+  <text class="t-sub" x="300.0" y="308" text-anchor="middle">planos e rotas até</text>
+  <text class="t-sub" x="300.0" y="325" text-anchor="middle">o objetivo</text>
+  <path data-step="2" class="ln" d="M300 224 V263" marker-end="url(#ar)"/>
+  <path data-step="3" class="ln" d="M300 365 V403" marker-end="url(#ar)"/>
+  <rect data-step="2" class="box-dec" x="410" y="265" width="150" height="100"/>
+  <text class="t-title" x="485.0" y="288" text-anchor="middle">Modelagem (M)</text>
+  <text class="t-sub" x="485.0" y="308" text-anchor="middle">detecta conflitos de</text>
+  <text class="t-sub" x="485.0" y="325" text-anchor="middle">objetivos; modela</text>
+  <text class="t-sub" x="485.0" y="342" text-anchor="middle">a si e aos outros</text>
+  <path data-step="2" class="ln" d="M485 224 V263" marker-end="url(#ar)"/>
+  <path data-step="3" class="ln" d="M485 365 V403" marker-end="url(#ar)"/>
+  <path data-step="2" class="ln-i" d="M192 315 H223" marker-end="url(#ar-i)" marker-start="url(#ar-i)"/>
+  <path data-step="2" class="ln-i" d="M377 315 H408" marker-end="url(#ar-i)" marker-start="url(#ar-i)"/>
+  <rect data-step="3" class="box-dec" x="40" y="405" width="520" height="44"/>
+  <text class="t-title" x="300.0" y="432.0" text-anchor="middle">Regras suppressor: filtram os comandos de ação</text>
+  <rect data-step="4" class="box-act" x="40" y="480" width="520" height="56"/>
+  <text class="t-title on-saida" x="300.0" y="503" text-anchor="middle">Subsistema de ação</text>
+  <text class="t-sub on-saida" x="300.0" y="523" text-anchor="middle">Action Buffer e efetuadores: um comando por intervalo</text>
+  <path data-step="4" class="ln" d="M300 449 V478" marker-end="url(#ar)"/>
+  <rect data-step="4" class="box-env" x="40" y="570" width="520" height="44"/>
+  <text class="t-title" x="300.0" y="597.0" text-anchor="middle">Saída de ação</text>
+  <path data-step="4" class="ln" d="M300 536 V568" marker-end="url(#ar)"/>
+  <rect data-step="1 2 3 4" class="box-ag" x="600" y="95" width="180" height="355"/>
+  <text class="t-title" x="690" y="122" text-anchor="middle">Estrutura de controle</text>
+  <text class="t-sub" x="690" y="170" text-anchor="middle">regras de controle</text>
+  <text class="t-sub" x="690" y="187" text-anchor="middle">ativadas pelo contexto</text>
+  <text class="t-sub" x="690" y="204" text-anchor="middle">(censor e suppressor)</text>
+  <text class="t-sub" x="690" y="270" text-anchor="middle">mensagens entre</text>
+  <text class="t-sub" x="690" y="287" text-anchor="middle">as camadas</text>
+  <text class="t-sub" x="690" y="350" text-anchor="middle">relógio que marca</text>
+  <text class="t-sub" x="690" y="367" text-anchor="middle">o intervalo (timeslice)</text>
+  <path data-step="1" class="ln-g" d="M600 202 H562" marker-end="url(#ar-g)"/>
+  <path data-step="3" class="ln-g" d="M600 427 H562" marker-end="url(#ar-g)"/>
+  <text class="t-sub" x="600" y="480" text-anchor="start">As camadas rodam em paralelo.</text>
+  <text class="t-sub" x="600" y="498" text-anchor="start">Cada uma age como se</text>
+  <text class="t-sub" x="600" y="516" text-anchor="start">controlasse sozinha o agente.</text>
+</svg>

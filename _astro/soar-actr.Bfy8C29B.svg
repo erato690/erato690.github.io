@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 575" role="img" aria-label="Dois painéis lado a lado. Soar: a memória de trabalho, com percepção, metas e raciocínio atuais, troca informação com as memórias de longo prazo procedural, semântica e episódica. O ciclo de decisão tem elaboração com regras em paralelo, seleção de um operador e aplicação, que escreve na memória de trabalho. Um impasse cria um subgoal. ACT-R: um sistema de produções, a memória procedural, lê e escreve em buffers de meta, recuperação, visual e manual, cada um com um só chunk. A memória declarativa liga-se ao buffer de recuperação e os módulos visual e manual aos seus buffers. Só uma produção dispara por ciclo, cerca de 50 milissegundos, enquanto no Soar várias regras disparam em paralelo antes de uma única decisão.">
+  <title>Soar e ACT-R</title>
+  <style>
+    .t-title { font-family: "Archivo Variable", "Archivo", Helvetica, Arial, sans-serif; font-weight: 700; font-size: 16px; fill: var(--color-text); }
+    .t-sub { font-family: "Archivo Variable", "Archivo", Helvetica, Arial, sans-serif; font-size: 13px; fill: var(--color-text-muted); }
+    .t-lab { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 12px; fill: var(--color-text-muted); }
+    .t-grp { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 12px; fill: var(--color-text-muted); }
+    .t-mono { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 12.5px; fill: var(--color-text); }
+    .box-mem { fill: var(--color-bg); stroke: var(--color-text); stroke-width: 1.5; }
+    .box-act { fill: var(--color-bg); stroke: var(--color-text); stroke-width: 1.5; }
+    .box-dec { fill: var(--color-bg); stroke: var(--color-text); stroke-width: 1.5; }
+    .box-env { fill: var(--color-bg); stroke: var(--color-text-muted); stroke-width: 1.5; }
+    .box-ag { fill: none; stroke: var(--color-text-muted); stroke-width: 1.5; stroke-dasharray: 6 5; }
+    .box-off { fill: var(--color-bg); stroke: var(--color-text-muted); stroke-width: 1.5; stroke-dasharray: 4 4; }
+    .ln { fill: none; stroke: var(--color-text); stroke-width: 1.5; }
+    .ln-d { fill: none; stroke: var(--color-text-muted); stroke-width: 1.5; stroke-dasharray: 5 4; }
+    .ln-m { fill: none; stroke: var(--color-text-muted); stroke-width: 1.5; }
+    .ln-i { fill: none; stroke: var(--color-text-muted); stroke-width: 1.5; }
+    .ln-g { fill: none; stroke: var(--color-text-muted); stroke-width: 1.5; stroke-dasharray: 5 4; }
+
+    .bg { fill: var(--color-bg); }
+    .box-mem { stroke: var(--role-memoria); fill: var(--role-memoria-fill); stroke-width: var(--role-memoria-width); stroke-dasharray: var(--role-memoria-dash); }
+    .box-mem-in { fill: none; stroke: var(--role-memoria); stroke-width: var(--role-memoria-width); opacity: var(--role-memoria-inner); }
+    .box-dec { stroke: var(--role-llm); fill: var(--role-llm-fill); stroke-width: var(--role-llm-width); stroke-dasharray: var(--role-llm-dash); }
+    .box-env { stroke: var(--role-ferramenta); fill: var(--role-ferramenta-fill); stroke-width: var(--role-ferramenta-width); stroke-dasharray: var(--role-ferramenta-dash); }
+    .box-act { stroke: var(--role-saida); fill: var(--role-saida-fill); stroke-width: var(--role-saida-width); stroke-dasharray: var(--role-saida-dash); }
+    .r-llm { fill: var(--role-llm-title); }
+    .r-memoria { fill: var(--role-memoria-title); }
+    .r-ferramenta { fill: var(--role-ferramenta-title); }
+    .r-saida { fill: var(--role-saida-title); }
+    .on-saida { fill: var(--role-saida-on-fill); }
+    .t-new.r-saida { font-weight: 600; }
+</style>
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--color-text)"/></marker>
+    <marker id="ar-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--color-text-muted)"/></marker>
+    <marker id="ar-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--color-step-active)"/></marker>
+    <marker id="ar-i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--color-text-muted)"/></marker>
+    <marker id="ar-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--color-text-muted)"/></marker>
+  </defs>
+  <rect class="bg" width="800" height="575"/>
+  <rect class="box-ag" x="5" y="15" width="395" height="420"/>
+  <text class="t-title" x="202" y="42" text-anchor="middle">Soar</text>
+  <text class="t-lab" x="202" y="60" text-anchor="middle">memórias e ciclo de decisão</text>
+  <rect data-step="1" class="box-mem" x="18" y="80" width="112" height="62"/>
+  <rect class="box-mem-in" x="22" y="84" width="104" height="54"/>
+  <text class="t-title" x="74.0" y="103" text-anchor="middle">Procedural</text>
+  <text class="t-sub" x="74.0" y="123" text-anchor="middle">regras</text>
+  <path data-step="1" class="ln-m" d="M74 144 V196" marker-end="url(#ar-m)" marker-start="url(#ar-m)"/>
+  <rect class="box-mem" x="144" y="80" width="112" height="62"/>
+  <rect class="box-mem-in" x="148" y="84" width="104" height="54"/>
+  <text class="t-title" x="200.0" y="103" text-anchor="middle">Semântica</text>
+  <text class="t-sub" x="200.0" y="123" text-anchor="middle">fatos</text>
+  <path class="ln-m" d="M200 144 V196" marker-end="url(#ar-m)" marker-start="url(#ar-m)"/>
+  <rect class="box-mem" x="270" y="80" width="112" height="62"/>
+  <rect class="box-mem-in" x="274" y="84" width="104" height="54"/>
+  <text class="t-title" x="326.0" y="103" text-anchor="middle">Episódica</text>
+  <text class="t-sub" x="326.0" y="123" text-anchor="middle">experiências</text>
+  <path class="ln-m" d="M326 144 V196" marker-end="url(#ar-m)" marker-start="url(#ar-m)"/>
+  <rect data-step="1 3" class="box-mem" x="40" y="198" width="325" height="72"/>
+  <rect class="box-mem-in" x="44" y="202" width="317" height="64"/>
+  <text class="t-title" x="202.5" y="221" text-anchor="middle">Memória de trabalho</text>
+  <text class="t-sub" x="202.5" y="241" text-anchor="middle">percepção, metas e raciocínio atuais</text>
+  <rect data-step="1" class="box-dec" x="18" y="320" width="112" height="62"/>
+  <text class="t-title" x="74.0" y="343" text-anchor="middle">Elaboração</text>
+  <text class="t-sub" x="74.0" y="363" text-anchor="middle">em paralelo</text>
+  <rect data-step="2 4" class="box-dec" x="144" y="320" width="112" height="62"/>
+  <text class="t-title" x="200.0" y="343" text-anchor="middle">Seleção</text>
+  <text class="t-sub" x="200.0" y="363" text-anchor="middle">de um operador</text>
+  <rect data-step="3" class="box-act" x="270" y="320" width="112" height="62"/>
+  <text class="t-title on-saida" x="326.0" y="343" text-anchor="middle">Aplicação</text>
+  <text class="t-sub on-saida" x="326.0" y="363" text-anchor="middle">age e escreve</text>
+  <path data-step="1" class="ln" d="M74 272 V318" marker-end="url(#ar)"/>
+  <path data-step="3" class="ln-d" d="M326 320 V272" marker-end="url(#ar-a)"/>
+  <path data-step="2" class="ln" d="M132 351 H142" marker-end="url(#ar)"/>
+  <path data-step="3" class="ln" d="M258 351 H268" marker-end="url(#ar)"/>
+  <text class="t-lab" x="100" y="305" text-anchor="middle">lê</text>
+  <text class="t-lab" x="334" y="305" text-anchor="start">escreve</text>
+  <path data-step="4" class="ln-g" d="M200 384 V410" marker-end="url(#ar-g)"/>
+  <text data-step="4" class="t-lab" x="202" y="426" text-anchor="middle">impasse: cria um subgoal</text>
+  <rect class="box-ag" x="405" y="15" width="390" height="420"/>
+  <text class="t-title" x="600" y="42" text-anchor="middle">ACT-R</text>
+  <text class="t-lab" x="600" y="60" text-anchor="middle">módulos, buffers e produções</text>
+  <rect class="box-mem" x="425" y="90" width="150" height="62"/>
+  <rect class="box-mem-in" x="429" y="94" width="142" height="54"/>
+  <text class="t-title" x="500.0" y="113" text-anchor="middle">Declarativa</text>
+  <text class="t-sub" x="500.0" y="133" text-anchor="middle">memória de chunks</text>
+  <rect class="box-env" x="590" y="90" width="100" height="62"/>
+  <text class="t-title" x="640.0" y="113" text-anchor="middle">Módulo</text>
+  <text class="t-sub" x="640.0" y="133" text-anchor="middle">visual</text>
+  <rect class="box-env" x="700" y="90" width="90" height="62"/>
+  <text class="t-title" x="745.0" y="113" text-anchor="middle">Módulo</text>
+  <text class="t-sub" x="745.0" y="133" text-anchor="middle">manual</text>
+  <rect class="box-mem" x="415" y="200" width="85" height="56"/>
+  <rect class="box-mem-in" x="419" y="204" width="77" height="48"/>
+  <text class="t-sub" x="457" y="224" text-anchor="middle">buffer</text>
+  <text class="t-sub" x="457" y="242" text-anchor="middle">meta</text>
+  <path class="ln-i" d="M457 258 V298" marker-end="url(#ar-i)" marker-start="url(#ar-i)"/>
+  <rect class="box-mem" x="510" y="200" width="85" height="56"/>
+  <rect class="box-mem-in" x="514" y="204" width="77" height="48"/>
+  <text class="t-sub" x="552" y="224" text-anchor="middle">buffer</text>
+  <text class="t-sub" x="552" y="242" text-anchor="middle">recuperação</text>
+  <path class="ln-i" d="M552 258 V298" marker-end="url(#ar-i)" marker-start="url(#ar-i)"/>
+  <rect class="box-mem" x="605" y="200" width="85" height="56"/>
+  <rect class="box-mem-in" x="609" y="204" width="77" height="48"/>
+  <text class="t-sub" x="647" y="224" text-anchor="middle">buffer</text>
+  <text class="t-sub" x="647" y="242" text-anchor="middle">visual</text>
+  <path class="ln-i" d="M647 258 V298" marker-end="url(#ar-i)" marker-start="url(#ar-i)"/>
+  <rect class="box-mem" x="700" y="200" width="85" height="56"/>
+  <rect class="box-mem-in" x="704" y="204" width="77" height="48"/>
+  <text class="t-sub" x="742" y="224" text-anchor="middle">buffer</text>
+  <text class="t-sub" x="742" y="242" text-anchor="middle">manual</text>
+  <path class="ln-i" d="M742 258 V298" marker-end="url(#ar-i)" marker-start="url(#ar-i)"/>
+  <path class="ln-m" d="M552 154 V198" marker-end="url(#ar-m)" marker-start="url(#ar-m)"/>
+  <path class="ln" d="M642 154 V198" marker-end="url(#ar)"/>
+  <path class="ln" d="M745 154 V198" marker-end="url(#ar)"/>
+  <rect class="box-dec" x="415" y="300" width="370" height="66"/>
+  <text class="t-title" x="600.0" y="323" text-anchor="middle">Sistema de produções</text>
+  <text class="t-sub" x="600.0" y="343" text-anchor="middle">memória procedural: regras condição-ação</text>
+  <text class="t-sub" x="600" y="392" text-anchor="middle">um buffer guarda só um chunk;</text>
+  <text class="t-sub" x="600" y="409" text-anchor="middle">uma única produção dispara por vez, ~50 ms</text>
+  <path class="ln-g" d="M20 455 H780"/>
+  <text class="t-grp" x="20" y="480" text-anchor="start">Diferença que o texto de Anderson et al. descreve</text>
+  <text class="t-sub" x="20" y="505" text-anchor="start">ACT-R: só uma produção dispara por ciclo.</text>
+  <text class="t-sub" x="20" y="525" text-anchor="start">Soar: várias regras disparam em paralelo na elaboração, mas o ciclo termina em uma única decisão.</text>
+  <text class="t-sub" x="20" y="555" text-anchor="start">Esquema simplificado de cada arquitetura. As três memórias do Soar são as do Soar atual (CoALA, Laird 2022).</text>
+</svg>

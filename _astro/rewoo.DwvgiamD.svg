@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="Diagrama do ReWOO: a tarefa vai ao Planner, que com uma só chamada ao LLM escreve o plano inteiro, uma lista de passos Plan com variáveis de evidência #E1, #E2. O Worker lê o plano e executa as ferramentas na ordem, guardando cada resultado como evidência. Antes de cada chamada seguinte a variável #E é trocada pelo valor. O Solver, com outra chamada ao LLM, recebe os pares de plano e evidência e produz a resposta. Não há laço de volta ao LLM entre as ferramentas.">
+  <title>ReWOO: Planner, Worker e Solver</title>
+  <style>
+    .t-title { font-family: "Archivo Variable", "Archivo", Helvetica, Arial, sans-serif; font-weight: 700; font-size: 16px; fill: var(--color-text); }
+    .t-sub { font-family: "Archivo Variable", "Archivo", Helvetica, Arial, sans-serif; font-size: 13px; fill: var(--color-text-muted); }
+    .t-lab { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 12px; fill: var(--color-text-muted); }
+    .t-grp { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 12px; fill: var(--color-text-muted); }
+    .t-mono { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 12.5px; fill: var(--color-text); }
+    .box-mem { fill: var(--color-bg); stroke: var(--color-text); stroke-width: 1.5; }
+    .box-act { fill: var(--color-bg); stroke: var(--color-text); stroke-width: 1.5; }
+    .box-dec { fill: var(--color-bg); stroke: var(--color-text); stroke-width: 1.5; }
+    .box-env { fill: var(--color-bg); stroke: var(--color-text-muted); stroke-width: 1.5; }
+    .box-ag { fill: none; stroke: var(--color-text-muted); stroke-width: 1.5; stroke-dasharray: 6 5; }
+    .box-off { fill: var(--color-bg); stroke: var(--color-text-muted); stroke-width: 1.5; stroke-dasharray: 4 4; }
+    .ln { fill: none; stroke: var(--color-text); stroke-width: 1.5; }
+    .ln-d { fill: none; stroke: var(--color-text-muted); stroke-width: 1.5; stroke-dasharray: 5 4; }
+    .ln-m { fill: none; stroke: var(--color-text-muted); stroke-width: 1.5; }
+    .ln-i { fill: none; stroke: var(--color-text-muted); stroke-width: 1.5; }
+    .ln-g { fill: none; stroke: var(--color-text-muted); stroke-width: 1.5; stroke-dasharray: 5 4; }
+
+    .bg { fill: var(--color-bg); }
+    .box-mem { stroke: var(--role-memoria); fill: var(--role-memoria-fill); stroke-width: var(--role-memoria-width); stroke-dasharray: var(--role-memoria-dash); }
+    .box-mem-in { fill: none; stroke: var(--role-memoria); stroke-width: var(--role-memoria-width); opacity: var(--role-memoria-inner); }
+    .box-dec { stroke: var(--role-llm); fill: var(--role-llm-fill); stroke-width: var(--role-llm-width); stroke-dasharray: var(--role-llm-dash); }
+    .box-env { stroke: var(--role-ferramenta); fill: var(--role-ferramenta-fill); stroke-width: var(--role-ferramenta-width); stroke-dasharray: var(--role-ferramenta-dash); }
+    .box-act { stroke: var(--role-saida); fill: var(--role-saida-fill); stroke-width: var(--role-saida-width); stroke-dasharray: var(--role-saida-dash); }
+    .r-llm { fill: var(--role-llm-title); }
+    .r-memoria { fill: var(--role-memoria-title); }
+    .r-ferramenta { fill: var(--role-ferramenta-title); }
+    .r-saida { fill: var(--role-saida-title); }
+    .on-saida { fill: var(--role-saida-on-fill); }
+    .t-new.r-saida { font-weight: 600; }
+</style>
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--color-text)"/></marker>
+    <marker id="ar-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--color-text-muted)"/></marker>
+    <marker id="ar-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--color-step-active)"/></marker>
+    <marker id="ar-i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--color-text-muted)"/></marker>
+    <marker id="ar-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--color-text-muted)"/></marker>
+  </defs>
+  <rect class="bg" width="800" height="500"/>
+  <rect data-step="1" class="box-env" x="20" y="30" width="120" height="70"/>
+  <text class="t-title" x="80.0" y="70.0" text-anchor="middle">Tarefa</text>
+  <rect data-step="1" class="box-dec" x="190" y="25" width="180" height="80"/>
+  <text class="t-title" x="280.0" y="48" text-anchor="middle">Planner</text>
+  <text class="t-sub" x="280.0" y="68" text-anchor="middle">1 chamada ao LLM</text>
+  <text class="t-sub" x="280.0" y="85" text-anchor="middle">escreve o plano todo</text>
+  <rect data-step="1 3" class="box-mem" x="420" y="20" width="360" height="90"/>
+  <rect class="box-mem-in" x="424" y="24" width="352" height="82"/>
+  <text class="t-title" x="600.0" y="43" text-anchor="middle">Plano</text>
+  <text class="t-sub" x="600.0" y="63" text-anchor="middle"></text>
+  <text class="t-mono" x="440" y="72" text-anchor="start">Plan: …  #E1 = Wikipedia[…]</text>
+  <text class="t-mono" x="440" y="92" text-anchor="start">Plan: …  #E2 = LLM[… #E1]</text>
+  <path data-step="1" class="ln" d="M142 65 H188" marker-end="url(#ar)"/>
+  <path data-step="1" class="ln" d="M372 65 H418" marker-end="url(#ar)"/>
+  <rect data-step="2" class="box-act" x="190" y="185" width="180" height="90"/>
+  <text class="t-title on-saida" x="280.0" y="208" text-anchor="middle">Worker</text>
+  <text class="t-sub on-saida" x="280.0" y="228" text-anchor="middle">executa as ferramentas</text>
+  <text class="t-sub on-saida" x="280.0" y="245" text-anchor="middle">na ordem do plano</text>
+  <rect data-step="2 3" class="box-mem" x="420" y="185" width="360" height="90"/>
+  <rect class="box-mem-in" x="424" y="189" width="352" height="82"/>
+  <text class="t-title" x="600.0" y="208" text-anchor="middle">Evidências</text>
+  <text class="t-sub" x="600.0" y="228" text-anchor="middle"></text>
+  <text class="t-mono" x="440" y="237" text-anchor="start">#E1 = texto devolvido pela ferramenta</text>
+  <text class="t-mono" x="440" y="257" text-anchor="start">#E2 = …  (usa #E1 já substituído)</text>
+  <path data-step="2" class="ln" d="M600 110 V150 H280 V183" marker-end="url(#ar)"/>
+  <text class="t-lab" x="400" y="142" text-anchor="middle">lê o plano</text>
+  <path data-step="2" class="ln-m" d="M372 230 H418" marker-end="url(#ar-m)"/>
+  <rect data-step="3" class="box-dec" x="190" y="375" width="180" height="80"/>
+  <text class="t-title" x="280.0" y="398" text-anchor="middle">Solver</text>
+  <text class="t-sub" x="280.0" y="418" text-anchor="middle">1 chamada ao LLM</text>
+  <text class="t-sub" x="280.0" y="435" text-anchor="middle">junta plano e evidências</text>
+  <rect data-step="3" class="box-env" x="420" y="385" width="140" height="60"/>
+  <text class="t-title" x="490.0" y="420.0" text-anchor="middle">Resposta</text>
+  <path data-step="3" class="ln" d="M372 415 H418" marker-end="url(#ar)"/>
+  <path data-step="3" class="ln" d="M280 275 V373" marker-end="url(#ar)"/>
+  <text class="t-lab" x="288" y="330" text-anchor="start">pares Plan + Evidence</text>
+  <text class="t-sub" x="20" y="480" text-anchor="start">Sem laço de volta ao LLM entre as chamadas de ferramenta: o plano é feito antes de ver qualquer observação.</text>
+</svg>

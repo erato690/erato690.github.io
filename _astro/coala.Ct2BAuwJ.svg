@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" role="img" aria-label="Diagrama do CoALA: o ambiente envia observações à memória de trabalho; a memória de trabalho troca informação com as memórias de longo prazo; o ciclo de planejamento (proposta, avaliação, seleção) escolhe uma ação interna ou externa; a ação externa age sobre o ambiente.">
+  <title>Diagrama do CoALA</title>
+  <style>
+    .t-title { font-family: "Archivo Variable", "Archivo", Helvetica, Arial, sans-serif; font-weight: 700; font-size: 15px; fill: var(--color-text); }
+    .t-sub { font-family: "Archivo Variable", "Archivo", Helvetica, Arial, sans-serif; font-size: 11.5px; fill: var(--color-text-muted); }
+    .t-lab { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 11px; fill: var(--color-text-muted); }
+    .t-grp { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 11px; fill: var(--color-text-muted); }
+    .box-mem { fill: var(--color-bg); stroke: var(--color-text); stroke-width: 1.5; }
+    .box-act { fill: var(--color-bg); stroke: var(--color-text); stroke-width: 1.5; }
+    .box-dec { fill: var(--color-bg); stroke: var(--color-text); stroke-width: 1.5; }
+    .box-env { fill: var(--color-bg); stroke: var(--color-text-muted); stroke-width: 1.5; }
+    .box-ag { fill: none; stroke: var(--color-text-muted); stroke-width: 1.5; stroke-dasharray: 6 5; }
+    .ln { fill: none; stroke: var(--color-text); stroke-width: 1.5; }
+    .ln-d { fill: none; stroke: var(--color-text-muted); stroke-width: 1.5; stroke-dasharray: 5 4; }
+    .ln-m { fill: none; stroke: var(--color-text-muted); stroke-width: 1.5; }
+
+    .bg { fill: var(--color-bg); }
+    .box-mem { stroke: var(--role-memoria); fill: var(--role-memoria-fill); stroke-width: var(--role-memoria-width); stroke-dasharray: var(--role-memoria-dash); }
+    .box-mem-in { fill: none; stroke: var(--role-memoria); stroke-width: var(--role-memoria-width); opacity: var(--role-memoria-inner); }
+    .box-dec { stroke: var(--role-llm); fill: var(--role-llm-fill); stroke-width: var(--role-llm-width); stroke-dasharray: var(--role-llm-dash); }
+    .box-env { stroke: var(--role-ferramenta); fill: var(--role-ferramenta-fill); stroke-width: var(--role-ferramenta-width); stroke-dasharray: var(--role-ferramenta-dash); }
+    .box-act { stroke: var(--role-saida); fill: var(--role-saida-fill); stroke-width: var(--role-saida-width); stroke-dasharray: var(--role-saida-dash); }
+    .r-llm { fill: var(--role-llm-title); }
+    .r-memoria { fill: var(--role-memoria-title); }
+    .r-ferramenta { fill: var(--role-ferramenta-title); }
+    .r-saida { fill: var(--role-saida-title); }
+    .on-saida { fill: var(--role-saida-on-fill); }
+    .t-new.r-saida { font-weight: 600; }
+</style>
+        <defs>
+          <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0 0 L10 5 L0 10 z" style="fill:var(--color-text)"/>
+          </marker>
+          <marker id="ar-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0 0 L10 5 L0 10 z" style="fill:var(--color-text-muted)"/>
+          </marker>
+          <marker id="ar-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0 0 L10 5 L0 10 z" style="fill:var(--color-step-active)"/>
+          </marker>
+        </defs>
+
+        <rect class="box-env" x="20" y="200" width="150" height="200"/>
+        <text class="t-title" x="95" y="285" text-anchor="middle">Ambiente</text>
+        <text class="t-sub" x="95" y="305" text-anchor="middle">físico · digital</text>
+        <text class="t-sub" x="95" y="321" text-anchor="middle">pessoas (diálogo)</text>
+
+        <rect class="box-ag" x="210" y="30" width="730" height="575"/>
+        <text class="t-grp" x="228" y="54">Agente de linguagem (LLM + código)</text>
+
+        <text class="t-grp" x="240" y="82">Memória de longo prazo</text>
+        <rect class="box-mem" x="240" y="92" width="160" height="62"/>
+  <rect class="box-mem-in" x="244" y="96" width="152" height="54"/>
+        <text class="t-title" x="320" y="118" text-anchor="middle">Episódica</text>
+        <text class="t-sub" x="320" y="137" text-anchor="middle">o que já aconteceu</text>
+        <rect class="box-mem" x="420" y="92" width="160" height="62"/>
+  <rect class="box-mem-in" x="424" y="96" width="152" height="54"/>
+        <text class="t-title" x="500" y="118" text-anchor="middle">Semântica</text>
+        <text class="t-sub" x="500" y="137" text-anchor="middle">fatos sobre o mundo</text>
+        <rect class="box-mem" x="600" y="92" width="160" height="62"/>
+  <rect class="box-mem-in" x="604" y="96" width="152" height="54"/>
+        <text class="t-title" x="680" y="118" text-anchor="middle">Procedural</text>
+        <text class="t-sub" x="680" y="137" text-anchor="middle">pesos do LLM + código</text>
+
+        <path class="ln-m" d="M320 154 V182 H680 V154 M500 154 V182"/>
+        <path class="ln-m" d="M440 182 V246" marker-end="url(#ar-m)"/>
+        <path class="ln-m" d="M560 250 V182" marker-end="url(#ar-m)"/>
+        <text class="t-lab" x="432" y="214" text-anchor="end">aprender (escrever)</text>
+        <text class="t-lab" x="568" y="214">recuperar (ler)</text>
+
+        <rect class="box-mem" x="300" y="250" width="360" height="110" style="stroke-width:2.5"/>
+  <rect class="box-mem-in" x="304" y="254" width="352" height="102"/>
+        <text class="t-title" x="480" y="291" text-anchor="middle">Memória de trabalho</text>
+        <text class="t-sub" x="480" y="312" text-anchor="middle">objetivo · observações recentes</text>
+        <text class="t-sub" x="480" y="329" text-anchor="middle">resultado da última ação (o contexto do LLM)</text>
+
+        <path class="ln" d="M170 300 H298" marker-end="url(#ar)"/>
+        <text class="t-lab" x="254" y="291" text-anchor="middle">observação</text>
+
+        <path class="ln" d="M310 360 V448" marker-end="url(#ar)"/>
+        <text class="t-lab" x="320" y="412">lê o contexto</text>
+
+        <rect class="box-dec" x="240" y="450" width="140" height="90"/>
+        <text class="t-title" x="310" y="488" text-anchor="middle">Proposta</text>
+        <text class="t-sub" x="310" y="508" text-anchor="middle">gera ações</text>
+        <text class="t-sub" x="310" y="524" text-anchor="middle">candidatas</text>
+        <rect class="box-dec" x="410" y="450" width="140" height="90"/>
+        <text class="t-title" x="480" y="488" text-anchor="middle">Avaliação</text>
+        <text class="t-sub" x="480" y="508" text-anchor="middle">dá nota a cada</text>
+        <text class="t-sub" x="480" y="524" text-anchor="middle">candidata</text>
+        <rect class="box-dec" x="580" y="450" width="140" height="90"/>
+        <text class="t-title" x="650" y="488" text-anchor="middle">Seleção</text>
+        <text class="t-sub" x="650" y="508" text-anchor="middle">escolhe uma e</text>
+        <text class="t-sub" x="650" y="524" text-anchor="middle">executa</text>
+        <path class="ln" d="M380 495 H408 M550 495 H578" marker-end="url(#ar)"/>
+        <path d="M240 548 H720" stroke-width="2" fill="none" style="stroke:var(--color-text-muted)"/>
+        <text class="t-grp" x="480" y="566" text-anchor="middle" style="fill:var(--color-text-muted)">Planejamento</text>
+
+        <rect class="box-act" x="750" y="190" width="170" height="110" stroke-dasharray="0"/>
+        <text class="t-title on-saida" x="835" y="218" text-anchor="middle">Ações internas</text>
+        <text class="t-sub on-saida" x="835" y="242" text-anchor="middle">raciocinar</text>
+        <text class="t-sub on-saida" x="835" y="259" text-anchor="middle">recuperar da memória</text>
+        <text class="t-sub on-saida" x="835" y="276" text-anchor="middle">aprender (escrever)</text>
+        <path class="ln-d" d="M700 450 V282 H748" marker-end="url(#ar-a)"/>
+        <text class="t-lab" x="708" y="400">ação interna</text>
+        <path class="ln-d" d="M750 220 H682 V258 H662" marker-end="url(#ar-a)"/>
+
+        <rect class="box-act" x="750" y="450" width="170" height="90"/>
+        <text class="t-title on-saida" x="835" y="480" text-anchor="middle">Ações externas</text>
+        <text class="t-sub on-saida" x="835" y="502" text-anchor="middle">chamar ferramenta/API</text>
+        <text class="t-sub on-saida" x="835" y="519" text-anchor="middle">responder a pessoas</text>
+        <path class="ln" d="M720 495 H748" marker-end="url(#ar)"/>
+        <path class="ln" d="M835 540 V588 H190 V370 H172" marker-end="url(#ar)"/>
+        <text class="t-lab" x="330" y="582">ação externa muda o ambiente</text>
+
+        <text class="t-lab" x="760" y="330">o ciclo se repete a cada</text>
+        <text class="t-lab" x="760" y="346">nova observação</text>
+      </svg>

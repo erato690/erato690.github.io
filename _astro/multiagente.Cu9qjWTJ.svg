@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 470" role="img" aria-label="Três painéis lado a lado. Orquestrador e trabalhadores, como no AutoGen: um gerente escolhe quem fala, recolhe a resposta e transmite a todos os agentes, que podem usar LLM, pessoas ou ferramentas. Debate, de Du e colegas: três instâncias do mesmo LLM trocam respostas a cada rodada e cada uma atualiza a sua, sem juiz. Papéis fixos: no MetaGPT cada papel, de gerente de produto a engenheiro de testes, publica e lê documentos num pool de mensagens comum; no CAMEL um agente usuário instrui e um agente assistente resolve.">
+  <title>Sistemas multiagente: três formas</title>
+  <style>
+    .t-title { font-family: "Archivo Variable", "Archivo", Helvetica, Arial, sans-serif; font-weight: 700; font-size: 16px; fill: var(--color-text); }
+    .t-sub { font-family: "Archivo Variable", "Archivo", Helvetica, Arial, sans-serif; font-size: 13px; fill: var(--color-text-muted); }
+    .t-lab { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 12px; fill: var(--color-text-muted); }
+    .t-grp { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 12px; fill: var(--color-text-muted); }
+    .t-mono { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 12.5px; fill: var(--color-text); }
+    .box-mem { fill: var(--color-bg); stroke: var(--color-text); stroke-width: 1.5; }
+    .box-act { fill: var(--color-bg); stroke: var(--color-text); stroke-width: 1.5; }
+    .box-dec { fill: var(--color-bg); stroke: var(--color-text); stroke-width: 1.5; }
+    .box-env { fill: var(--color-bg); stroke: var(--color-text-muted); stroke-width: 1.5; }
+    .box-ag { fill: none; stroke: var(--color-text-muted); stroke-width: 1.5; stroke-dasharray: 6 5; }
+    .box-off { fill: var(--color-bg); stroke: var(--color-text-muted); stroke-width: 1.5; stroke-dasharray: 4 4; }
+    .ln { fill: none; stroke: var(--color-text); stroke-width: 1.5; }
+    .ln-d { fill: none; stroke: var(--color-text-muted); stroke-width: 1.5; stroke-dasharray: 5 4; }
+    .ln-m { fill: none; stroke: var(--color-text-muted); stroke-width: 1.5; }
+    .ln-i { fill: none; stroke: var(--color-text-muted); stroke-width: 1.5; }
+    .ln-g { fill: none; stroke: var(--color-text-muted); stroke-width: 1.5; stroke-dasharray: 5 4; }
+
+    .bg { fill: var(--color-bg); }
+    .box-mem { stroke: var(--role-memoria); fill: var(--role-memoria-fill); stroke-width: var(--role-memoria-width); stroke-dasharray: var(--role-memoria-dash); }
+    .box-mem-in { fill: none; stroke: var(--role-memoria); stroke-width: var(--role-memoria-width); opacity: var(--role-memoria-inner); }
+    .box-dec { stroke: var(--role-llm); fill: var(--role-llm-fill); stroke-width: var(--role-llm-width); stroke-dasharray: var(--role-llm-dash); }
+    .box-env { stroke: var(--role-ferramenta); fill: var(--role-ferramenta-fill); stroke-width: var(--role-ferramenta-width); stroke-dasharray: var(--role-ferramenta-dash); }
+    .box-act { stroke: var(--role-saida); fill: var(--role-saida-fill); stroke-width: var(--role-saida-width); stroke-dasharray: var(--role-saida-dash); }
+    .r-llm { fill: var(--role-llm-title); }
+    .r-memoria { fill: var(--role-memoria-title); }
+    .r-ferramenta { fill: var(--role-ferramenta-title); }
+    .r-saida { fill: var(--role-saida-title); }
+    .on-saida { fill: var(--role-saida-on-fill); }
+    .t-new.r-saida { font-weight: 600; }
+</style>
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--color-text)"/></marker>
+    <marker id="ar-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--color-text-muted)"/></marker>
+    <marker id="ar-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--color-step-active)"/></marker>
+    <marker id="ar-i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--color-text-muted)"/></marker>
+    <marker id="ar-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--color-text-muted)"/></marker>
+  </defs>
+  <rect class="bg" width="800" height="470"/>
+  <rect class="box-ag" x="10" y="20" width="250" height="430"/>
+  <text class="t-title" x="135.0" y="48" text-anchor="middle">Orquestrador e trabalhadores</text>
+  <text class="t-lab" x="135.0" y="66" text-anchor="middle">AutoGen: GroupChatManager</text>
+  <rect class="box-dec" x="40" y="90" width="190" height="110"/>
+  <text class="t-title" x="135.0" y="113" text-anchor="middle">Gerente</text>
+  <text class="t-sub" x="135.0" y="133" text-anchor="middle">1 escolhe quem fala</text>
+  <text class="t-sub" x="135.0" y="150" text-anchor="middle">2 recolhe a resposta</text>
+  <text class="t-sub" x="135.0" y="167" text-anchor="middle">3 transmite a todos</text>
+  <rect class="box-act" x="25" y="300" width="70" height="70"/>
+  <text class="t-sub on-saida" x="60" y="330" text-anchor="middle">Agente</text>
+  <text class="t-title on-saida" x="60" y="348" text-anchor="middle">1</text>
+  <path class="ln" d="M60 202 V298" marker-end="url(#ar)" marker-start="url(#ar)"/>
+  <rect class="box-act" x="105" y="300" width="70" height="70"/>
+  <text class="t-sub on-saida" x="140" y="330" text-anchor="middle">Agente</text>
+  <text class="t-title on-saida" x="140" y="348" text-anchor="middle">2</text>
+  <path class="ln" d="M140 202 V298" marker-end="url(#ar)" marker-start="url(#ar)"/>
+  <rect class="box-act" x="185" y="300" width="70" height="70"/>
+  <text class="t-sub on-saida" x="220" y="330" text-anchor="middle">Agente</text>
+  <text class="t-title on-saida" x="220" y="348" text-anchor="middle">3</text>
+  <path class="ln" d="M220 202 V298" marker-end="url(#ar)" marker-start="url(#ar)"/>
+  <text class="t-lab" x="135" y="258" text-anchor="middle">mensagens</text>
+  <text class="t-sub" x="135" y="400" text-anchor="middle">agentes com LLM, pessoas</text>
+  <text class="t-sub" x="135" y="417" text-anchor="middle">ou ferramentas</text>
+  <rect class="box-ag" x="275" y="20" width="250" height="430"/>
+  <text class="t-title" x="400.0" y="48" text-anchor="middle">Debate</text>
+  <text class="t-lab" x="400.0" y="66" text-anchor="middle">Du et al.</text>
+  <rect class="box-dec" x="350" y="95" width="100" height="52"/>
+  <text class="t-title" x="400.0" y="126.0" text-anchor="middle">Agente 1</text>
+  <rect class="box-dec" x="290" y="255" width="100" height="52"/>
+  <text class="t-title" x="340.0" y="286.0" text-anchor="middle">Agente 2</text>
+  <rect class="box-dec" x="410" y="255" width="100" height="52"/>
+  <text class="t-title" x="460.0" y="286.0" text-anchor="middle">Agente 3</text>
+  <path class="ln" d="M380 148 L343 253" marker-end="url(#ar)" marker-start="url(#ar)"/>
+  <path class="ln" d="M420 148 L457 253" marker-end="url(#ar)" marker-start="url(#ar)"/>
+  <path class="ln" d="M392 281 H408" marker-end="url(#ar)" marker-start="url(#ar)"/>
+  <text class="t-lab" x="400" y="205" text-anchor="middle">respostas</text>
+  <text class="t-sub" x="400" y="345" text-anchor="middle">A cada rodada, cada agente lê as</text>
+  <text class="t-sub" x="400" y="362" text-anchor="middle">respostas dos outros e atualiza a sua.</text>
+  <text class="t-sub" x="400" y="395" text-anchor="middle">Sem juiz: o consenso surge das</text>
+  <text class="t-sub" x="400" y="412" text-anchor="middle">respostas, ao longo das rodadas.</text>
+  <rect class="box-ag" x="540" y="20" width="250" height="430"/>
+  <text class="t-title" x="665.0" y="48" text-anchor="middle">Papéis fixos</text>
+  <text class="t-lab" x="665.0" y="66" text-anchor="middle">MetaGPT e CAMEL</text>
+  <rect class="box-dec" x="552" y="88" width="120" height="30"/>
+  <text class="t-sub" x="612" y="108" text-anchor="middle">Product Manager</text>
+  <path class="ln" d="M612 118 V128" marker-end="url(#ar)"/>
+  <path class="ln-m" d="M672 103 H698" marker-end="url(#ar-m)" marker-start="url(#ar-m)"/>
+  <rect class="box-dec" x="552" y="128" width="120" height="30"/>
+  <text class="t-sub" x="612" y="148" text-anchor="middle">Architect</text>
+  <path class="ln" d="M612 158 V168" marker-end="url(#ar)"/>
+  <path class="ln-m" d="M672 143 H698" marker-end="url(#ar-m)" marker-start="url(#ar-m)"/>
+  <rect class="box-dec" x="552" y="168" width="120" height="30"/>
+  <text class="t-sub" x="612" y="188" text-anchor="middle">Project Manager</text>
+  <path class="ln" d="M612 198 V208" marker-end="url(#ar)"/>
+  <path class="ln-m" d="M672 183 H698" marker-end="url(#ar-m)" marker-start="url(#ar-m)"/>
+  <rect class="box-dec" x="552" y="208" width="120" height="30"/>
+  <text class="t-sub" x="612" y="228" text-anchor="middle">Engineer</text>
+  <path class="ln" d="M612 238 V248" marker-end="url(#ar)"/>
+  <path class="ln-m" d="M672 223 H698" marker-end="url(#ar-m)" marker-start="url(#ar-m)"/>
+  <rect class="box-dec" x="552" y="248" width="120" height="30"/>
+  <text class="t-sub" x="612" y="268" text-anchor="middle">QA Engineer</text>
+  <path class="ln-m" d="M672 263 H698" marker-end="url(#ar-m)" marker-start="url(#ar-m)"/>
+  <rect class="box-mem" x="700" y="88" width="78" height="190"/>
+  <rect class="box-mem-in" x="704" y="92" width="70" height="182"/>
+  <text class="t-sub" x="739" y="170" text-anchor="middle">Pool de</text>
+  <text class="t-sub" x="739" y="188" text-anchor="middle">mensagens</text>
+  <text class="t-sub" x="739" y="206" text-anchor="middle">comum</text>
+  <text class="t-sub" x="665" y="300" text-anchor="middle">MetaGPT: papéis publicam e</text>
+  <text class="t-sub" x="665" y="316" text-anchor="middle">leem documentos</text>
+  <path class="ln-g" d="M560 335 H775"/>
+  <rect class="box-dec" x="552" y="350" width="100" height="38"/>
+  <text class="t-sub" x="602" y="374" text-anchor="middle">AI User</text>
+  <rect class="box-act" x="678" y="350" width="100" height="38"/>
+  <text class="t-sub on-saida" x="728" y="374" text-anchor="middle">AI Assistant</text>
+  <path class="ln" d="M652 362 H676" marker-end="url(#ar)"/>
+  <path class="ln" d="M678 378 H654" marker-end="url(#ar)"/>
+  <text class="t-sub" x="665" y="412" text-anchor="middle">CAMEL: um instrui, o outro resolve,</text>
+  <text class="t-sub" x="665" y="429" text-anchor="middle">até o fim da tarefa</text>
+</svg>
